@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сейсмический каталог</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="logo">≈</span><span>Сейсмический каталог</span></div>
+    <button id="refresh" class="secondary">Обновить данные</button>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <h1>Сейсмические события</h1>
+        <p>Исторические записи с 1 января по 1 марта 2024 года из трёх открытых каталогов</p>
+      </div>
+      <div class="total"><strong id="total">—</strong><span>записей в базе</span></div>
+    </section>
+    <div id="sources" class="sources" aria-label="Источники"></div>
+    <div id="import-status" role="status" hidden></div>
+
+    <section class="panel">
+      <form id="filters">
+        <label class="search">Поиск по месту
+          <input id="search" type="search" placeholder="Например, California">
+        </label>
+        <label>Источник
+          <select id="source"><option value="">Все источники</option><option>USGS</option><option>EMSC</option><option>GEONET</option></select>
+        </label>
+        <label>Магнитуда от
+          <input id="magnitude" type="number" step="0.1" placeholder="Любая">
+        </label>
+        <label>Сортировка
+          <select id="sort"><option value="TIME_DESC">Сначала новые</option><option value="TIME_ASC">Сначала старые</option><option value="MAG_DESC">Магнитуда ↓</option><option value="MAG_ASC">Магнитуда ↑</option></select>
+        </label>
+        <button type="submit">Найти</button>
+      </form>
+      <div class="field-options">
+        <span>Поля ответа:</span>
+        <label><input id="include-depth" type="checkbox" checked> Глубина</label>
+        <label><input id="include-type" type="checkbox"> Тип магнитуды</label>
+        <label><input id="include-coordinates" type="checkbox"> Координаты</label>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead id="table-head"></thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+      <div class="pagination">
+        <span id="results" role="status">Загрузка…</span>
+        <div><button id="prev" class="secondary" disabled>←</button><span id="page">1 / 1</span><button id="next" class="secondary" disabled>→</button></div>
+      </div>
+    </section>
+    <details class="query-panel">
+      <summary>Текущий GraphQL-запрос и переменные</summary>
+      <pre id="query"></pre>
+    </details>
+    <footer>Источники указаны для каждой записи. Один физический эпизод может быть зарегистрирован в нескольких каталогах. Это каталог наблюдений, не система оперативного оповещения.</footer>
+  </main>
+</body>
+</html>
